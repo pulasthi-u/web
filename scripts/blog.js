@@ -1,6 +1,6 @@
 const NS = "http://www.w3.org/2000/svg";
 
-const article_list = document.querySelector('#article-list');
+const articleList = document.querySelector('#article-list');
 
 const response = await fetch('blog.json');
 const articles = await response.json();
@@ -100,6 +100,6 @@ function constructArticleItem(articleIndex) {
 
 for (let i = 5 * currentPage; i < 5 * (currentPage + 1); i++) {
     if (articles[i]) {
-        article_list.append(constructArticleItem(i));
+        articleList.append(constructArticleItem(i));
     }
 };
