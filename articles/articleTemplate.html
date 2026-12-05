@@ -16,8 +16,7 @@
 	<script>window.MathJax = { tex: { tags: 'all' } }; </script>
 	<script id="MathJax-script" async
 		src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js?config=TeX-AMS-MML_HTMLorMML">
-		</script>
-	<script src="svgGraph.js"></script>
+	</script>
 
 	<link rel="stylesheet" href="../styles/common.css">
 	<link rel="stylesheet" href="../styles/article.css">
@@ -25,7 +24,29 @@
 	<title>My Article</title>
 </head>
 
+<svg style="display: none">
+	<defs>
+		<symbol id="arrow" viewBox="-3 -3 16 16">
+			<polyline points="5,0 10,5 0,5 10,5 5,10" stroke="#000" stroke-width="1.2" stroke-linecap="round"
+				stroke-linejoin="round" fill="none" />
+		</symbol>
+	</defs>
+</svg>
+
 <body>
+	<a id="back" class="link-with-arrow" href="../blog.html">
+		<svg class="arrow left" style="scale: 0.8">
+			<use href="#arrow" />
+		</svg>
+		<span class="back">Back to Blog</span>
+	</a>
+
+	<svg id="back-to-top" class="arrow up" style="scale: 0.8">
+		<use href="#arrow" />
+	</svg>
+
+	<a name="top"></a>
+
 	<header id="article-header">
 		<img id="main-img" src="../images/bg1t.jpeg">
 
@@ -55,293 +76,14 @@
 	</header>
 
 	<div id="article-content">
-
-		<div class="article-para">
-			<div class="left-panel">
-			</div>
-			<div class="main-panel">
-				<p>
-					This article is a slightly revised version of my submission for an assignment from a Signals and
-					Systems module at university. Here is an excerpt taken from the assignment (slightly shortened):
-				</p>
-				<blockquote>
-					<p>
-						... we have studied how to analyze continuous time signals \(x(t)\). Among
-						techniques to analyze these signals are the Fourier Series, Fourier Transform, and the
-						Laplace transform. All these three methods transform a signal from the time-domain to
-						another domain. Comment briefly on the following:
-					</p>
-					<ul>
-						<li>What are the differences among these methods? (e.g.: type of signal \(x(t)\), nature of
-							the transformed domain, etc.)</li>
-						<li> "All these methods are different ways to scan \(x(t)\), and decompose it into
-							frequencies." Explain why you agree/disagree. Are there any similar aspects among
-							these transforms?</li>
-					</ul>
-				</blockquote>
-				<p>
-					The assignment went on to specify that there is no "perfect answer" for the questions posed, and
-					I believe was mostly meant to get us to explore the different transforms in more detail and get
-					a "feel" for them. I definitely enjoyed the exercise and learned a lot from it.
-					I am publishing this article here on the suggestion of the instructor who graded my submission.
-				</p>
-			</div>
-			<div class="right-panel">
-			</div>
-		</div>
-
-		<h2>Introduction</h2>
-
-		<div class="article-para">
-			<div class="left-panel">
-			</div>
-			<div class="main-panel">
-				<p>
-					Signals and systems are very common in nature. Many physical quantities that we encounter everyday
-					in nature can be viewed as signals, and many natural phenomena can be viewed as processes or systems
-					that respond to such signals, by generating new signals. This ubiquity of signals and systems has
-					motivated the development of general tools to represent and analyze them methodically and
-					conveniently.
-				</p>
-			</div>
-			<div class="right-panel">
-			</div>
-		</div>
-
-		<div class="article-para">
-			<div class="left-panel">
-			</div>
-			<div class="main-panel">
-				<p>
-					Fourier was attempting to solve the problem of how the temperature distribution of a heated metal
-					ring with a given initial distribution evolves with time. The solutions to this problem are governed
-					by the Heat Equation, a second-order linear partial differential equation, the solutions to which,
-					in Fourier's case, had to be periodic, and had to have harmonically related frequencies due to the
-					circular nature of the ring.
-				</p>
-				<figure class="figure multifigure">
-					<div class="subfigure-container row">
-						<figure class="figure subfigure">
-							<img
-								src="https://photographylife.com/wp-content/uploads/2023/05/Nikon-Z8-Official-Samples-00002.jpg">
-							<figcaption>
-								<span class="figure-count">Fig. </span>
-								<span class="figure-caption">
-								</span>
-								<a class="figure-source"
-									href="https://en.wikipedia.org/wiki/File:Fourier2_-_restoration1.jpg">Wikipedia</a>
-							</figcaption>
-						</figure>
-
-						<figure class="figure subfigure">
-							<img
-								src="https://photographylife.com/wp-content/uploads/2023/05/Nikon-Z8-Official-Samples-00002.jpg">
-							<figcaption>
-								<span class="figure-count">Fig. </span>
-								<span class="figure-caption">
-									Some desc.
-								</span>
-								<a class="figure-source"
-									href="https://en.wikipedia.org/wiki/File:Fourier2_-_restoration1.jpg">Wikipedia</a>
-							</figcaption>
-						</figure>
-
-						<figure class="figure subfigure">
-							<img
-								src="https://camo.githubusercontent.com/5e45bc648dba68520ce949a53690af6bcef2880f84a1d46cbb1636649afd6d84/68747470733a2f2f796176757a63656c696b65722e6769746875622e696f2f73616d706c652d696d616765732f696d6167652d313032312e6a7067">
-
-							<figcaption>
-								<span class="figure-count">Fig. </span>
-								<span class="figure-caption">
-									Jean-Baptiste Joseph Fourier.
-								</span>
-								<a class="figure-source"
-									href="https://en.wikipedia.org/wiki/File:Fourier2_-_restoration1.jpg">Wikipedia</a>
-							</figcaption>
-						</figure>
-
-						<figure class="figure subfigure">
-							<img
-								src="https://camo.githubusercontent.com/5e45bc648dba68520ce949a53690af6bcef2880f84a1d46cbb1636649afd6d84/68747470733a2f2f796176757a63656c696b65722e6769746875622e696f2f73616d706c652d696d616765732f696d6167652d313032312e6a7067">
-
-							<figcaption>
-								<span class="figure-count">Fig. </span>
-								<span class="figure-caption">
-									Jean-Baptiste Joseph Fourier. Making this caption really long, longer and longer.
-								</span>
-								<a class="figure-source"
-									href="https://en.wikipedia.org/wiki/File:Fourier2_-_restoration1.jpg">Wikipedia</a>
-							</figcaption>
-						</figure>
-					</div>
-
-					<figcaption>
-						<span class="figure-count">Figure </span>
-						<span class="figure-caption">
-							A long caption spanning several lines for multiple figures. (1) - A random picture to
-							include as the first image. (2) - Another random image to include as the second image.
-						</span>
-						<a class="figure-source"
-							href="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Fourier2_-_restoration1.jpg/960px-Fourier2_-_restoration1.jpg">A
-							long hyperlink to the sources of the images.
-						</a>
-					</figcaption>
-				</figure>
-				<p>
-					Given a periodic, continuous-time signal \(x(t)\) with fundamental period \(T\) and angular
-					frequency \(\omega_0=\dfrac{2\pi}{T}\), its Fourier Series is the infinite sum
-					\[
-					\sum_{ k = -\infty }^\infty a_k \cdot e^{ j k \omega_0 t },
-					\label{fs_synthesis}
-					\]
-					where for each \(k\),
-					\[
-					a_k = \dfrac{1}{T} \int_T x(t) \cdot e^{ -j k \omega_0 t} \, dt.
-					\label{fs_analysis}
-					\]
-				</p>
-				<p>
-					Fourier was attempting to solve the problem of how the temperature distribution of a heated metal
-					ring with a given initial distribution evolves with time. The solutions to this problem are governed
-					by the Heat Equation, a second-order linear partial differential equation, the solutions to which,
-					in Fourier's case, had to be periodic, and had to have harmonically related frequencies due to the
-					circular nature of the ring.
-				</p>
-			</div>
-			<div class="right-panel">
-				<figure class="figure multifigure">
-					<div class="subfigure-container column">
-						<figure class="figure subfigure">
-							<img
-								src="https://photographylife.com/wp-content/uploads/2023/05/Nikon-Z8-Official-Samples-00002.jpg">
-							<figcaption>
-								<span class="figure-count">Fig. </span>
-								<span class="figure-caption">
-								</span>
-								<a class="figure-source"
-									href="https://en.wikipedia.org/wiki/File:Fourier2_-_restoration1.jpg">Wikipedia</a>
-							</figcaption>
-						</figure>
-
-						<figure class="figure subfigure">
-							<img
-								src="https://photographylife.com/wp-content/uploads/2023/05/Nikon-Z8-Official-Samples-00002.jpg">
-							<figcaption>
-								<span class="figure-count">Fig. </span>
-								<span class="figure-caption">
-									Some desc.
-								</span>
-								<a class="figure-source"
-									href="https://en.wikipedia.org/wiki/File:Fourier2_-_restoration1.jpg">Wikipedia</a>
-							</figcaption>
-						</figure>
-
-						<figure class="figure subfigure">
-							<img
-								src="https://camo.githubusercontent.com/5e45bc648dba68520ce949a53690af6bcef2880f84a1d46cbb1636649afd6d84/68747470733a2f2f796176757a63656c696b65722e6769746875622e696f2f73616d706c652d696d616765732f696d6167652d313032312e6a7067">
-
-							<figcaption>
-								<span class="figure-count">Fig. </span>
-								<span class="figure-caption">
-									Jean-Baptiste Joseph Fourier.
-								</span>
-								<a class="figure-source"
-									href="https://en.wikipedia.org/wiki/File:Fourier2_-_restoration1.jpg">Wikipedia</a>
-							</figcaption>
-						</figure>
-
-						<figure class="figure subfigure">
-							<img
-								src="https://camo.githubusercontent.com/5e45bc648dba68520ce949a53690af6bcef2880f84a1d46cbb1636649afd6d84/68747470733a2f2f796176757a63656c696b65722e6769746875622e696f2f73616d706c652d696d616765732f696d6167652d313032312e6a7067">
-
-							<figcaption>
-								<span class="figure-count">Fig. </span>
-								<span class="figure-caption">
-									Jean-Baptiste Joseph Fourier. Making this caption really long, longer and longer.
-								</span>
-								<a class="figure-source"
-									href="https://en.wikipedia.org/wiki/File:Fourier2_-_restoration1.jpg">Wikipedia</a>
-							</figcaption>
-						</figure>
-					</div>
-
-					<figcaption>
-						<span class="figure-count">Figure </span>
-						<span class="figure-caption">
-							A long caption spanning several lines for multiple figures. (1) - A random picture to
-							include as the first image. (2) - Another random image to include as the second image.
-						</span>
-						<a class="figure-source"
-							href="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Fourier2_-_restoration1.jpg/960px-Fourier2_-_restoration1.jpg">A
-							long hyperlink to the sources of the images.
-						</a>
-					</figcaption>
-				</figure>
-			</div>
-		</div>
-
-		<div class="article-para">
-			<div class="left-panel">
-				<figure class="figure">
-					<img
-						src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Fourier2_-_restoration1.jpg/960px-Fourier2_-_restoration1.jpg">
-
-					<figcaption>
-						<span class="figure-count">Figure </span>
-						<span class="figure-caption">
-							Jean-Baptiste Joseph Fourier.
-						</span>
-						<a class="figure-source"
-							href="https://en.wikipedia.org/wiki/File:Fourier2_-_restoration1.jpg">Wikipedia</a>
-					</figcaption>
-				</figure>
-			</div>
-			<div class="main-panel">
-				<p>
-					Fourier was attempting to solve the problem of how the temperature distribution of a heated metal
-					ring with a given initial distribution evolves with time. The solutions to this problem are governed
-					by the Heat Equation, a second-order linear partial differential equation, the solutions to which,
-					in Fourier's case, had to be periodic, and had to have harmonically related frequencies due to the
-					circular nature of the ring.
-				</p>
-				<p>
-					Given a periodic, continuous-time signal \(x(t)\) with fundamental period \(T\) and angular
-					frequency \(\omega_0=\dfrac{2\pi}{T}\), its Fourier Series is the infinite sum
-					\[
-					\sum_{ k = -\infty }^\infty a_k \cdot e^{ j k \omega_0 t },
-					\label{fsssthesis}
-					\]
-					where for each \(k\),
-					\[
-					a_k = \dfrac{1}{T} \int_T x(t) \cdot e^{ -j k \omega_0 t} \, dt.
-					\label{fs}
-					\]
-				</p>
-				<p>
-					Fourier was attempting to solve the problem of how the temperature distribution of a heated metal
-					ring with a given initial distribution evolves with time. The solutions to this problem are governed
-					by the Heat Equation, a second-order linear partial differential equation, the solutions to which,
-					in Fourier's case, had to be periodic, and had to have harmonically related frequencies due to the
-					circular nature of the ring.
-				</p>
-			</div>
-			<div class="right-panel">
-				<figure class="figure">
-					<img
-						src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Fourier2_-_restoration1.jpg/960px-Fourier2_-_restoration1.jpg">
-
-					<figcaption>
-						<span class="figure-count">Figure </span>
-						<span class="figure-caption">
-							Jean-Baptiste Joseph Fourier.
-						</span>
-						<a class="figure-source"
-							href="https://en.wikipedia.org/wiki/File:Fourier2_-_restoration1.jpg">Wikipedia</a>
-					</figcaption>
-				</figure>
-			</div>
-		</div>
 	</div>
+
+	<!-- feedback form?	 -->
+	<footer>
+		&copy; Pulasthi Udugamasooriya 2026 - All Rights Reserved
+	</footer>
 </body>
+
+<script type="module" src="../scripts/article.js"></script>
 
 </html>
