@@ -92,7 +92,7 @@ function constructArticleItem(articleIndex) {
     card.append(arrow);
 
     card.addEventListener('click', () => {
-        window.location.href = article.link;
+        window.location.href = "articles/articleTemplate.html?articleIndex=" + article.idx;
     })
 
     return card;

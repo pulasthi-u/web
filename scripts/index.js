@@ -146,7 +146,7 @@ function constructBlogItem(articleIndex) {
     const button = document.createElement("button");
     button.innerText = "Read More";
     button.addEventListener('click', () => {
-        window.location.href = article.link;
+        window.location.href = "articles/articleTemplate.html?articleIndex=" + article.idx;
     });
 
     const arrow = document.createElementNS(NS, "svg");
