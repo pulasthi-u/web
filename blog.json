@@ -2,6 +2,9 @@
     {
         "title": "Fourier Series, Fourier Transforms, and Laplace Transforms. The Big Picture.",
         "date": "July 2023",
+        "author": "Pulasthi Udugamasooriya",
+        "author_img": "images/me3.jpeg",
+        "publish_date_time": "May 3, 2026, 5:37 pm",
         "type": "Article",
         "techs": [],
         "tags": ["signals-and-systems", "article", "fourier", "assignment"],
@@ -13,6 +16,9 @@
     {
         "title": "Homographies",
         "date": "May 2026",
+        "author": "Pulasthi Udugamasooriya",
+        "author_img": "images/me3.jpeg",
+        "publish_date_time": "May 3, 2026, 5:37 pm",
         "type": "Article",
         "techs": [],
         "tags": ["assignment", "article", "linear-algebra", "image-processing"],
@@ -24,6 +30,9 @@
     {
         "title": "Vector Field Particle Animator",
         "date": "July 2023",
+        "author": "Pulasthi Udugamasooriya",
+        "author_img": "images/me3.jpeg",
+        "publish_date_time": "May 3, 2026, 5:37 pm",
         "type": "Web App",
         "techs": [
             "js.png",
