@@ -14,8 +14,8 @@
             pointing out of the page, so as to form a right-handed coordinate system.
         </p>
         <p>
-            We shall consider the problem of capturing an image of a planar surface in the world (such as a
-            billboard or banner) with a camera, which we will assume is placed at \(o\).
+            We consider the problem of capturing an image of a planar surface in the world (such as a
+            billboard or banner) with a camera. The camera, we assume, is placed at \(o\).
         </p>
     </div>
     <div class="right-panel">
@@ -28,19 +28,19 @@
     <div class="main-panel">
         <p>
             Without loss of generality, the image plane, i.e., the plane on which the camera forms its image,
-            can be considered to be a plane parallel to the \(\mathbf{i}\mathbf{j}\) plane, at a distance \(d\)
-            into the page.
+            can be considered to be a plane parallel to the \(\mathbf{i}\mathbf{j}\) plane, at a distance \(d\) into the
+            page.
         </p>
         <p>
-            Let us impose a 2D coordinate system on this image plane too.
+            Let us impose a 2D coordinate system on this image plane.
         </p>
         <p>
-            We will choose the point pointed to by the vector \(-d\mathbf{k}\) as its origin, and call it \(o'\)
+            We will choose the point at \(-d\mathbf{k}\) as its origin, and call it \(o'\)
             (so \(\overrightarrow{oo'} = -d\mathbf{k}\)).
-            Then, we make the observation that as the plane is parallel to the \(\mathbf{i}\mathbf{j}\) plane,
-            it can be spanned by \(\mathbf{i}\) and \(\mathbf{j}\); any
-            point on it can be located by moving some distance \(\lambda'\) along \(\mathbf{i}\), and
-            some other distance \(\mu'\) along \(\mathbf{j}\), starting from the origin, with
+            As the plane is parallel to the \(\mathbf{i}\mathbf{j}\) plane, we can span it by \(\mathbf{i}\) and
+            \(\mathbf{j}\), i.e., any
+            point on it can be located by moving some distance \(\lambda'\) along \(\mathbf{i}\) and \(\mu'\) along
+            \(\mathbf{j}\), starting from the origin, with
             negative distances interpreted as moving in the opposite direction.
         </p>
         <p>
@@ -56,19 +56,24 @@
     </div>
     <div class="main-panel">
         <p>
-            Finally, we shall impose a 2D coordinate system on the planar surface (billboard, banner, etc.) that
+            Let us also impose a 2D coordinate system on the planar surface (the billboard, banner, etc.) that
             we are trying to capture.
         </p>
         <p>
-            For this, choose some arbitrary point \(O\) on it to serve as the origin. Let the vector to \(O\)
+            For this, choose some arbitrary point \(O\) on the plane to serve as the origin, and let the vector to \(O\)
             from \(o\), i.e., \(\overrightarrow{oO}\), be \(O_x\mathbf{i} + O_y\mathbf{j} + O_z\mathbf{k}\).
+        </p>
+        <p>
+            Note we do not require \(O\) to lie within the bounds of the surface, if it is something like a banner. You
+            can imagine extending the banner infinitely in all directions, and choosing some point on that plane as
+            \(O\).
         </p>
         <p>
             Let also \(\mathbf{X}=X_x\mathbf{i} + X_y\mathbf{j} + X_z\mathbf{k}\) and \(\mathbf{Y}=Y_x\mathbf{i}
             +
-            Y_y\mathbf{j} + Y_z\mathbf{k}\) be two vectors lying on this surface, spanning it. Then, any point
+            Y_y\mathbf{j} + Y_z\mathbf{k}\) be two vectors lying on this plane, spanning it. Then, any point
             on
-            this plane can be located by moving a distance \(\lambda\) along \(\mathbf{X}\),
+            it can be located by moving a distance \(\lambda\) along \(\mathbf{X}\)
             and \(\mu\) along \(\mathbf{Y}\), starting from \(O\), just as we did on the image plane.
         </p>
         <p>
@@ -84,7 +89,7 @@
     </div>
     <div class="main-panel">
         <p>
-            Now, where on the image plane would point \(P\) in the world appear?
+            The question we ask is: where on the image plane would point \(P\) in the world appear?
         </p>
         <p>
             We can imagine a ray of light somehow emanating from \(P\), and making its way to the camera at
