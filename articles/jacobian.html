@@ -1,0 +1,1040 @@
+<div style="display: none;">
+    \(
+        \newcommand{\m}[1]{\boldsymbol{#1}}
+    \)
+</div>
+
+<h2>Introduction and Problem Statement</h2>
+
+<div class="article-para">
+    <div class="left-panel">
+    </div>
+    <div class="main-panel">
+        <p>
+            Let \(w\) be a reference "world" frame. Consider a rigid body with a rigidly attached coordinate frame \(e\). Let \(O_w\) be the origin of \(w\), \(O_e\), the origin of \(e\), \(\m{t}^e\), the position vector to \(O_e\) from \(O_w\), and \(\m{R}_e^w\) describe the rotation of \(e\) with respect to \(w\).
+        </p>
+        <p>
+            Let \(\m{p}^e\) be the vector to some arbitrary point \(P\) on the rigid body, given in \(e\). Then, the vector to the same point given in \(w\), which we will denote \(\m{p}\), is given by \[
+                \m{p} = \m{R}_e^w \m{p}^e + \m{t}^w. \notag
+            \]
+            
+            Note that \(\m{R}_e^w \m{p}^e\) is a vector in frame \(w\); it gives the magnitude and direction of the line segment that points to \(P\) from \(O_e\), but in terms of coordinates measured along axes of \(w\). We will denote this quantity by \(\m{p}^w\), i.e., \(\m{p}^w = \m{R}_e^w \m{p}^e\), so that we have \[
+                \m{p} = \m{p}^w + \m{t}^w. \notag
+            \]
+        </p>
+    </div>
+    <div class="right-panel">
+    </div>
+</div>
+
+<div class="article-para">
+    <div class="left-panel">
+    </div>
+    <div class="main-panel">
+        <p>
+            Suppose now that the rigid body above moves through space.
+            
+            In this case, \(\m{R}_e^w\) and \(\m{t}^w\), and hence \(\m{p}\), would all be functions of time, and \(\m{p}'\) gives the velocity of \(P\) as seen in frame \(w\), and \[
+                \m{p}' = {\m{p}^w}' + {\m{t}^w}' = {\m{R}_e^w}' \m{p}^e + {\m{t}^w}'.
+                \notag
+            \]
+            
+            Note that \(\m{p}^w = \m{R}_e^w \m{p}^e\) implies that \(\m{p}^e = \m{R}_w^e \m{p}^w\), which we can substitute above to obtain \[
+                \m{p}'
+                =
+                {\m{R}_e^w}' \left( \m{R}_w^e \m{p}^w \right) + {\m{t}^w}'
+                =
+                \left( {\m{R}_e^w}' \m{R}_w^e \right) \m{p}^w + {\m{t}^w}'.
+                \notag
+            \]
+        </p>
+        <p>
+            Note also that \(\m{R}_e^w \times \m{R}_w^e = \m{I}\), so differentiating both sides, we get \[
+                {\m{R}_e^w}' \m{R}_w^e + \m{R}_e^w {\m{R}_w^e}'
+                =
+                {\m{R}_e^w}' \left( \m{R}_e^w \right)^\top
+                + \m{R}_e^w \left( {\m{R}_e^w}' \right)^\top
+                =
+                \m{0}, \notag
+            \] where we use the fact that \(\m{R}_w^e = \left( \m{R}_e^w \right)^\top\).
+            
+            But this just means that \({\m{R}_e^w}' \m{R}_w^e\) is skew-symmetric, and that there exists a vector \(\m{\omega} = \begin{pmatrix} \omega_x & \omega_y & \omega_z \end{pmatrix}^\top\) such that \[
+                {\m{R}_e^w}' \m{R}_w^e
+                =
+                \begin{pmatrix}
+                    0			& -\omega_z	& \omega_y \\
+                    \omega_z	& 0 		& -\omega_x \\
+                    -\omega_y	& \omega_x	& 0
+                \end{pmatrix} \notag
+            \] and \[
+                \m{p}' = \m{\omega} \times \m{p}^w + {\m{t}^w}'. \notag
+            \]
+        </p>
+        <p>
+            We also note that \(\m{\omega}\) is independent of \(\m{p}\) and \(\m{p}^e\), and depends only on \({\m{R}_e^w}'\). This means that it is the same for all points on the body, and may therefore be interpreted as a property of the body as a whole. We will call \(\m{\omega}\) the angular velocity and \({\m{t}^w}'\) the translational velocity of the rigid body.
+        </p>
+        <p>
+            Now, notice that \[
+		        \m{p}'
+                =
+                {\m{R}_e^w}' \m{p}^e + {\m{t}^w}'
+                =
+		        \begin{pmatrix}
+			        {\m{R}_e^w}' & {\m{t}^w}'
+		        \end{pmatrix}
+		        \begin{pmatrix}
+			        \m{p}^e \\
+			        1
+		        \end{pmatrix}, \notag
+            \] and by appending a zero to \(\m{p}'\), \[
+		        \begin{pmatrix}
+			        \m{p}' \\
+			        0
+		        \end{pmatrix}
+		        =
+		        \begin{pmatrix}
+			        {\m{R}_e^w}'	& {\m{t}^w}' \\
+			        \m{0}				& 0
+		        \end{pmatrix}
+		        \begin{pmatrix}
+			        \m{p}^e \\
+			        1
+		        \end{pmatrix}. \notag
+            \] If we denote by \[
+		        \m{H}_e^w
+                =
+                \begin{pmatrix}
+			        \m{R}_e^w	& \m{t}^w \\
+			        \m{0}		& 1
+		        \end{pmatrix} \notag
+	        \] the homogeneous transformation matrix of frame \(e\) with respect to frame \(w\), and by \(\m{P}\) and \(\m{P}^e\), the homogeneous coordinates of \(P\) in frames \(w\) and \(e\) respectively, then, the equation above is precisely \[
+		        \m{P}' = {\m{H}_e^w}' \m{P}^e. \notag
+	        \]
+        </p>
+        <p>
+            Hence, if the homogeneous transformation matrix between frames \(e\) and \(w\) is known as a function of time, then the instantaneous angular and translational velocities of the body may be found using the matrix together with its derivative.
+        </p>
+        <p>
+            Specifically, the translational velocity may directly be read off from the last column of \({\m{H}_e^w}'\), and the angular velocity may be found by multiplying \({\m{R}_e^w}'\) found from \({\m{H}_e^w}\), with \(\m{R}_e^w\) found from \(\m{H}_e^w\).
+        </p>
+    </div>
+    <div class="right-panel">
+    </div>
+</div>
+
+<h2>Preliminaries</h2>
+
+<div class="article-para">
+    <div class="left-panel">
+    </div>
+    <div class="main-panel">
+        <p>
+            To proceed, we introduce two conventions used to label links and joints, attach coordinate frames, and describe the actuation of joints of a serial kinematic chain. 
+            
+            Common rules to both conventions are as follows:
+            <ul>
+                <li>
+                    links and joints are labeled using numbers,
+                </li>
+                <li>
+                    the first link of the chain is assumed fixed, and labeled \(0\),
+                </li>
+                <li>
+                    the remaining links are labeled such that the link immediately attached to the last labeled link is labeled with the next greater number (so the link immediately attached to link \(0\) is labeled \(1\), the link immediately attached to link \(1\) is labeled \(2\) etc.),
+                </li>
+                <li>
+                    the joint between links \(i\) and \(i-1\) (\(i \geq 1\)) is labeled \(i\) (so the least number a joint will receive is \(1\), and this is the joint between the fixed link and the immediate next link),
+                </li>
+                <li>
+                    a coordinate frame will be attached to each link, and the frame attached to link \(i\) will be called frame \(i\), and
+                </li>
+                <li>
+                    the origin of frame \(i\) will be denoted \(O_i\), and its axes \(x_i\), \(y_i\) and \(z_i\).
+                </li>
+            </ul>
+        </p>
+        <p>
+            The conventions differ in how the frames are attached to the links; particularly, where \(z_i\) is placed. The two alternatives are to
+            <ol>
+                <li>
+                    place \(z_i\) to coincide with the axis of actuation of joint \(i\), or
+                </li>
+                <li>
+                    place \(z_i\) to coincide with the axis of actuation of joint \(i+1\).
+                </li>
+            </ol>
+        </p>
+        <p>
+            There isn't a major difference between the conventions, but it helps to know that ROS uses the former. This article applies equally to both cases.
+        </p>
+    </div>
+    <div class="right-panel">
+    </div>
+</div>
+
+<div class="article-para">
+    <div class="left-panel">
+    </div>
+    <div class="main-panel">
+        <p>
+            Now consider the case where frame \(e\) is that of an end-effector (EE) attached to a robotic manipulator.
+        </p>
+        <p>
+            Let us denote by \(\m{A}_i^{i-1}\) the homogeneous transformation matrix from frame \(i-1\) attached to link \(i-1\), to frame \(i\) attached to link \(i\). Here, we understand frame \(i=0\) to be the world frame \(w\).
+        </p>
+        <p>
+            If the EE is attached rigidly to the \(n-1^\text{th}\) link, then \[
+                \m{H}_e^w
+                =
+                \m{A}_1^0 \m{A}_2^1 \cdots \m{A}_{n-1}^{n-2} \m{A}_e^{n-1}. \notag
+            \] Note that each \(\m{A}_{i}^{i-1}\), (except \(\m{A}_e^{n-1}\), because the EE is <i>rigidly</i> attached to link \(n-1\) and does not move) is a function of a single joint variable \(q_i\) (\(i \geq 1\)), and each joint variable is in turn a function of time. This may be emphasized by writing each matrix as \(\m{A}_i^{i-1}\left[q_i(t)\right]\).
+        </p>
+        <p>
+            Differentiating both sides of the above equation (by recursively applying the product rule on the right hand side) gives \[
+                \begin{align*}
+		            {\m{H}_e^w}'
+		            &=
+                    q_1' \cdot {\m{A}_1^0}' \m{A}_2^1 \cdots \m{A}_{n-1}^{n-2} \m{A}_e^{n-1}
+                    +
+                    q_2' \cdot \m{A}_1^0 {\m{A}_2^1}' \cdots \m{A}_{n-1}^{n-2} \m{A}_e^{n-1} \\
+                    &\quad
+                    +
+                    \dots
+                    +
+                    q_{n-1}' \cdot \m{A}_1^0 \m{A}_2^1 \cdots {\m{A}_{n-1}^{n-2}}' \m{A}_e^{n-1} \\
+                    &=
+                    \sum_{i=1}^{n-1}
+                        q_i'
+                        \cdot
+                        \m{A}_1^0 \m{A}_2^1
+                        \cdots
+                        \left[ {\m{A}_i^{i-1}} \right]'
+                        \cdots
+                        \m{A}_{n-1}^{n-2} \m{A}_e^{n-1}.
+	            \end{align*}
+            \] To simplify notation, let \[
+                \begin{align*}
+                    \m{A}_1^0 \m{A}_2^1
+                    \cdots
+                    \left[ {\m{A}_i^{i-1}} \right]'
+                    \cdots
+                    \m{A}_{n-1}^{n-2} \m{A}_e^{n-1}
+                    =
+                    \m{A}_{i-1}^0 \left[ {\m{A}_i^{i-1}} \right]' \m{A}_e^{i}
+                    &=
+                    \dfrac{\partial\m{H}_e^w}{\partial q_i} \\
+                    &=
+                    \dfrac{\partial}{\partial q_i}
+                    \begin{pmatrix}
+                        \m{R}_e^w	& \m{t}^w \\
+                        \m{0}		& 1
+                    \end{pmatrix} \\
+                    &=
+                    \begin{pmatrix}
+                        \dfrac{\partial\m{R}_e^w}{\partial q_i} 	& \dfrac{\partial\m{t}_e^w}{\partial q_i} \\
+                        \m{0}^\top									& 0
+                    \end{pmatrix},
+                \end{align*}
+	        \] so that we can write \[
+                {\m{H}_e^w}' = \sum_{i=1}^{n-1} q_i' \cdot \dfrac{\partial\m{H}_e^w}{\partial q_i}.
+                \notag
+            \]
+        </p>
+        <p>
+            Note that each \(\m{A}_i^{i-1}\) term (and the derivative term) appearing in \(\dfrac{\partial\m{H}_e^w}{\partial q_i}\) is a function of \(q_i\).
+            
+            There are two cases; (1) joint \(i\) is revolute, and \(q_i\) denotes the angle that frame \(i\) has rotated about the \(z\) axis of frame \(i-1\), and (2) joint \(i\) is prismatic, and \(q_i\) denotes the distance that the origin of frame \(i\) is away from the origin of frame \(i-1\), as measured along the \(z\) axis of frame \(i-1\).
+
+            We will look at each case in turn.
+        </p>
+    </div>
+    <div class="right-panel">
+    </div>
+</div>
+
+<h2>Case 01: Revolute Joint</h2>
+
+<div class="article-para">
+    <div class="left-panel">
+    </div>
+    <div class="main-panel">
+        <p>
+            In case \(1\), we have \[
+                \begin{align*}
+                    \m{A}_i^{i-1}
+                    &= 
+                    \begin{pmatrix}
+                        \m{R}_{z, q_i}	& \m{0}^\top \\
+                        \m{0}				& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{I}	& \m{t}_{z, d_i} \\
+                        \m{0}	& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{I}	& \m{t}_{x, a_i} \\
+                        \m{0}	& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{R}_{x, \alpha_i}	& \m{0}^\top \\
+                        \m{0}				& 1
+                    \end{pmatrix}\\
+                    {\m{A}_i^{i-1}}'
+                    &=
+                    \begin{pmatrix}
+                        \m{R}'_{z, q_i}	& \m{0}^\top \\
+                        \m{0}				& 0
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{R}_{x, \alpha_i}	& \m{t}_{x, a_i} + \m{t}_{z, d_i} \\
+                        \m{0}				& 1
+                    \end{pmatrix}.
+                \end{align*}
+            \] But, \[
+                \begin{align*}
+                    \m{R}_{z, q_i}
+                    &=
+                    \begin{pmatrix}
+                        \cos q_i	& -\sin q_i	& 0 \\
+                        \sin q_i	& \cos q_i	& 0 \\
+                        0 				& 0				& 1
+                    \end{pmatrix} \\
+                    {\m{R}_{z, q_i}}'
+                    &=
+                    \begin{pmatrix}
+                        -\sin q_i	& -\cos q_i	& 0 \\
+                        \cos q_i	& -\sin q_i	& 0 \\
+                        0 				& 0				& 0
+                    \end{pmatrix} \\
+                    &=
+                    \begin{pmatrix}
+                        0	& -1	& 0 \\
+                        1	& 0		& 0 \\
+                        0	& 0		& 0
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \cos q_i	& -\sin q_i	& 0 \\
+                        \sin q_i	& \cos q_i	& 0 \\
+                        0 				& 0				& 1
+                    \end{pmatrix} \\
+                    &=
+                    \begin{pmatrix}
+                        0	& -1	& 0 \\
+                        1	& 0		& 0 \\
+                        0	& 0		& 0
+                    \end{pmatrix}
+                    \m{R}_{z, q_i},
+                \end{align*}
+            \]
+            which means \[
+                \begin{align*}
+                    {\m{A}_i^{i-1}}'
+                    &=
+                    \begin{pmatrix}
+                        0	& -1	& 0	& 0 \\
+                        1	& 0		& 0	& 0 \\
+                        0	& 0		& 0	& 0 \\
+                        0	& 0		& 0	& 0
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{R}_{z, q_i}	& \m{0}^\top \\
+                        \m{0}				& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{R}_{x, \alpha_i}	& \m{t}_{x, a_i} + \m{t}_{z, d_i} \\
+                        \m{0}				& 1
+                    \end{pmatrix} \\
+                    &=
+                    \begin{pmatrix}
+                        0	& -1	& 0	& 0 \\
+                        1	& 0		& 0	& 0 \\
+                        0	& 0		& 0	& 0 \\
+                        0	& 0		& 0	& 0
+                    \end{pmatrix}
+                    \m{A}_i^{i-1},
+                \end{align*}
+            \] so that \[
+                    \begin{align*}
+                        \dfrac{\partial\m{H}_e^w}{\partial q_i}
+                        &=
+                        \m{A}_{i-1}^0
+                        \begin{pmatrix}
+                            0	& -1	& 0	& 0 \\
+                            1	& 0		& 0	& 0 \\
+                            0	& 0		& 0	& 0 \\
+                            0	& 0		& 0	& 0
+                        \end{pmatrix}
+                        \m{A}_i^{i-1} \m{A}_e^{i}\\
+                        &=
+                        \begin{pmatrix}
+                            \m{R}_{i-1}^0	& \m{t}_{i-1}^0 \\
+                            \m{0}			& 1
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            0	& -1	& 0	& 0 \\
+                            1	& 0		& 0	& 0 \\
+                            0	& 0		& 0	& 0 \\
+                            0	& 0		& 0	& 0
+                        \end{pmatrix}
+                        \begin{pmatrix}
+                            \m{R}_e^{i-1}	& \m{t}_e^{i-1} \\
+                            \m{0}			& 1
+                        \end{pmatrix}\\
+                        &=\begin{pmatrix}
+                            \m{R}_{i-1}^0
+                            \begin{pmatrix}
+                                0	& -1	& 0 \\
+                                1	& 0		& 0 \\
+                                0	& 0		& 0	\\
+                            \end{pmatrix}
+                            \m{R}_e^{i-1}
+                            &
+                            \m{R}_{i-1}^0
+                            \begin{pmatrix}
+                                0	& -1	& 0 \\
+                                1	& 0		& 0 \\
+                                0	& 0		& 0	\\
+                            \end{pmatrix}
+                            \m{t}_e^{i-1} \\
+                            \m{0} & 0
+                        \end{pmatrix}.
+                \end{align*}
+            \] Hence, \[
+                \dfrac{\partial\m{R}_e^w}{\partial q_i}
+                =
+                \m{R}_{i-1}^0
+                \begin{pmatrix}
+                    0	& -1	& 0 \\
+                    1	& 0		& 0 \\
+                    0	& 0		& 0	\\
+                \end{pmatrix}
+                \m{R}_e^{i-1}, \notag
+            \] and \[
+                \dfrac{\partial\m{t}_e^w}{\partial q_i}
+                =
+                \m{R}_{i-1}^0
+                \begin{pmatrix}
+                    0	& -1	& 0 \\
+                    1	& 0		& 0 \\
+                    0	& 0		& 0	\\
+                \end{pmatrix}
+                \m{t}_e^{i-1}. \notag
+            \]
+        </p>
+        <p>
+            Now the term \(\dfrac{\partial\m{t}_e^w}{\partial q_i}\) above can be shown to reduce to a simpler form; we have \[
+                \m{R}_{i-1}^0
+                \begin{pmatrix}
+                    0	& -1	& 0 \\
+                    1	& 0		& 0 \\
+                    0	& 0		& 0	\\
+                \end{pmatrix}
+                \m{t}_e^{i-1}
+                =
+                \m{R}_{i-1}^0
+                \begin{pmatrix}
+                    0 \\ 0 \\ 1
+                \end{pmatrix}
+                \times
+                \m{t}_e^{i-1}
+                =
+                \m{R}_{i-1}^0
+                \left[
+                    \m{z}_{i-1}^{i-1}
+                    \times
+                    \m{t}_e^{i-1}
+                \right], \notag
+            \] which reads: "cross the vector \(z_{i-1}^{i-1}\) (the local \(z\) axis of \(i-1\), expressed in \(i-1\)), with \(\m{t}_e^{i-1}\) (the vector to the origin of the end-effector from the origin of \(i-1\), also expressed in \(i-1\)), and express the result in \(0\)."
+        </p>
+        <p>
+            It must be geometrically intuitive that this operation is equivalent to first expressing both involved vectors in \(0\), and then taking their cross product. Hence, \[
+                \dfrac{\partial\m{t}_e^w}{\partial q_i}
+                =
+                \left[ \m{R}_{i-1}^0 \m{z}_{i-1}^{i-1} \right]
+                \times
+                \left[ \m{R}_{i-1}^0 \m{t}_e^{i-1} \right]
+                =
+                \m{z}_{i-1}^0
+                \times
+                \m{t}_e^0, \notag
+            \] where \(\m{z}_{i-1}^0\) is the local \(z\) axis of \(i-1\) expressed in \(0\), and \(\m{t}_e^0\) must be interpreted as the vector from the origin of \(i-1\) to the origin of \(e\), as expressed in \(0\).
+        </p>
+        <p>
+            Importantly, \(\m{t}_e^0\) here is not a "position" vector, and is only a free vector parallel to \(\m{t}_e^{i-1}\), expressed in \(0\). Simple vector addition should convince you that it is exactly the same vector as \(\m{t}_e^0 - \m{t}_{i-1}^0\). Hence, \[
+                \dfrac{\partial\m{t}_e^w}{\partial q_i}
+                =
+                \m{z}_{i-1}^0
+                \times
+                \left( \m{t}_e^0 - \m{t}_{i-1}^0 \right). \notag
+            \]
+        </p>
+        <p>
+            We leave the expression for \(\dfrac{\partial\m{R}_e^w}{\partial q_i}\) as is, and conclude our analysis of case \(1\).
+        </p>
+    </div>
+    <div class="right-panel">
+    </div>
+</div>
+
+<h2>Case 02: Prismatic Joint</h2>
+
+<div class="article-para">
+    <div class="left-panel">
+    </div>
+    <div class="main-panel">
+        <p>
+            In case \(2\), where joint \(i\) is prismatic, and \(q_i\) is a distance measured along the \(z\) axis of \(i-1\), we have \[
+                \begin{align*}
+                    \m{A}_i^{i-1}
+                    &=
+                    \begin{pmatrix}
+                        \m{R}_{z, \theta_i}	& \m{0}^\top \\
+                        \m{0}		& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{I}	& \m{t}_{z, q_i} \\
+                        \m{0}	& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{I}	& \m{t}_{x, a_i} \\
+                        \m{0}	& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{R}_{x, \alpha_i}	& \m{0}^\top \\
+                        \m{0}		& 1
+                    \end{pmatrix} \\
+                    {\m{A}_i^{i-1}}'
+                    &=
+                    \begin{pmatrix}
+                        \m{R}_{z, \theta_i}	& \m{0}^\top \\
+                        \m{0}		& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        0\m{I}	& \m{t}_{z, q_i}' \\
+                        \m{0}	& 0
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{R}_{x, \alpha_i}	& \m{t}_{x, a_i} \\
+                        \m{0}		& 1
+                    \end{pmatrix} \\
+                    &=
+                    \begin{pmatrix}
+                        \m{R}_{z, \theta_i}	& \m{0}^\top \\
+                        \m{0}		& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        0 & 0 & 0 & 0 \\
+                        0 & 0 & 0 & 0 \\
+                        0 & 0 & 0 & 1 \\
+                        0 & 0 & 0 & 0
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{R}_{x, \alpha_i}	& \m{t}_{x, a_i} \\
+                        \m{0}		& 1
+                    \end{pmatrix},
+                \end{align*}
+            \] and by noting that \(\begin{pmatrix}0 & 0 & 1\end{pmatrix}^\top\) may also be expressed as \(\m{z}_{i-1}^{i-1}\) (i.e., the \(z\) axis of frame \(i-1\) expressed in \(i-1\)), \[
+                \begin{align*}
+                    {\m{A}_i^{i-1}}'
+                    &=
+                    \begin{pmatrix}
+                        \m{R}_{z, \theta_i}	& \m{0}^\top \\
+                        \m{0}		& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        0\m{I}	& \m{z}_{i-1}^{i-1} \\
+                        \m{0}	& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{R}_{x, \alpha_i}	& \m{t}_{x, a_i} \\
+                        \m{0}		& 1
+                    \end{pmatrix} \\
+                    &=
+                    \begin{pmatrix}
+                        0\m{I}		& \m{R}_{z, \theta_i} \m{z}_{i-1}^{i-1} \\
+                        \m{0}		& 0
+                    \end{pmatrix}.
+                \end{align*}
+            \]
+        </p>
+        <p>
+            But \(\m{R}_{z, \theta_i}\), denoting a rotation about the \(z\) axis, leaves \(\m{z}_{i-1}^{i-1}\) unchanged; i.e., \(\m{R}_{z, \theta_i} \m{z}_{i-1}^{i-1} = \m{z}_{i-1}^{i-1}\). Hence, \[
+                \begin{align*}
+                    {\m{A}_i^{i-1}}'
+                    &=
+                    \begin{pmatrix}
+                        0\m{I}		& \m{z}_{i-1}^{i-1} \\
+                        \m{0}		& 0
+                    \end{pmatrix},
+                \end{align*}
+            \] so \[
+                \begin{align*}
+                    \dfrac{\partial\m{H}_e^w}{\partial q_i}
+                    &=
+                    \m{A}_{i-1}^0
+                    \begin{pmatrix}
+                        0\m{I}			& \m{z}_{i-1}^{i-1} \\
+                        \m{0}^\top		& 0
+                    \end{pmatrix}
+                    \m{A}_e^{i} \\
+                    &=
+                    \begin{pmatrix}
+                        \m{R}_{i-1}^0	& \m{t}_{i-1}^0 \\
+                        \m{0}^\top		& 1
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        0\m{I}			& \m{z}_{i-1}^{i-1} \\
+                        \m{0}^\top		& 0
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{R}_e^i	& \m{t}_e^i \\
+                        \m{0}^\top		& 1
+                    \end{pmatrix}\\
+                    &=
+                    \begin{pmatrix}
+                        0\m{I}			& \m{z}_{i-1}^{0} \\
+                        \m{0}^\top		& 0
+                    \end{pmatrix}
+                    \begin{pmatrix}
+                        \m{R}_e^i	& \m{t}_e^i \\
+                        \m{0}^\top		& 1
+                    \end{pmatrix}\\
+                    &=
+                    \begin{pmatrix}
+                        0\m{I}	& \m{z}_{i-1}^0 \\
+                        \m{0}^\top		& 0
+                    \end{pmatrix}.
+                \end{align*}
+            \] Therefore, \[
+                \dfrac{\partial\m{R}_e^w}{\partial q_i} = 0\m{I}, \notag
+            \] and \[
+                \dfrac{\partial\m{t}_e^w}{\partial q_i} = \m{z}_{i-1}^0. \notag
+            \]
+        </p>
+    </div>
+    <div class="right-panel">
+    </div>
+</div>
+
+<h2>Putting it All Together</h2>
+
+<div class="article-para">
+    <div class="left-panel">
+    </div>
+    <div class="main-panel">
+        <p>
+            We come back now to \({\m{H}_e^w}'\), whose constituent terms we investigated above.
+        </p>
+        <p>
+            We have \[
+                {\m{H}_e^w}'
+                =
+                \begin{pmatrix}
+                    {\m{R}_e^w}'	& {\m{t}^w}' \\
+                    \m{0}				& 0
+                \end{pmatrix}
+                =
+                \sum_{i=0}^{n-1} q_i' \cdot \dfrac{\partial\m{H}_e^w}{\partial q_i}
+                =
+                \begin{pmatrix}
+                    \displaystyle
+                    \sum_{i=1}^{n-1} q_i' \cdot \dfrac{\partial\m{R}_e^w}{\partial q_i}
+                    &
+                    \displaystyle
+                    \sum_{i=1}^{n-1} q_i' \cdot \dfrac{\partial\m{t}_e^w}{\partial q_i} \\
+                    \m{0}^\top & 0
+                \end{pmatrix}, \notag
+            \] so \[
+		        {\m{R}_e^w}'
+                =
+                \sum_{i=1}^{n-1} q_i' \cdot \dfrac{\partial\m{R}_e^w}{\partial q_i} \label{rot_der}
+            \] and \[
+                {\m{t}^w}'
+                =
+                \sum_{i=1}^{n-1} q_i' \cdot \dfrac{\partial\m{t}_e^w}{\partial q_i}. \label{tran_der}
+            \]
+        </p>
+        <p>
+            The left hand side of \(\eqref{tran_der}\) is precisely the translational velocity of the EE, so we have just obtained an expression for its translational velocity in terms of the joint velocities.
+            
+            Specifically, we have shown that the matrix \(\dfrac{\partial\m{t}_e^w}{\partial q_i}\) in the \(i^\text{th}\) term of the sum will be either \(-\m{z}_{i-1}^0 \times \m{t}_{i-1}^0\) or \(\m{z}_i^0\), depending on whether joint \(i\) is revolute or prismatic.
+        </p>
+        <p>
+            But what about the angular velocity of the EE? We showed above that it is contained in the skew symmetric matrix formed by the product \[
+                {\m{R}_e^w}'\m{R}_w^e
+		        =
+                \left[
+                    \sum_{i=1}^{n-1} q_i' \cdot \dfrac{\partial\m{R}_e^w}{\partial q_i}
+                \right] \m{R}_w^e
+                =
+                \sum_{i=1}^{n-1}
+                q_i' \cdot 
+                \left[
+                    \dfrac{\partial\m{R}_e^w}{\partial q_i} \m{R}_w^e
+                \right], \notag
+            \] and we have also shown what \(\dfrac{\partial\m{R}_e^w}{\partial q_i}\) in each term of the sum above will be, depending on whether the corresponding joint is revolute or prismatic.
+        </p>
+        <p>
+            Specifically, if joint \(i\) is prismatic, the \(i^\text{th}\) term of the sum is just \[
+                q_i' \cdot \left[ 0\m{I} \cdot \m{R}_w^e \right]
+                =
+                0\m{I}, \notag
+            \] and the term gives no contribution to the angular velocity, but if revolute, the term instead takes the form \[
+                q_i'
+                \cdot
+                \left[
+                    \m{R}_{i-1}^0
+                    \begin{pmatrix}
+                        0	& -1	& 0 \\
+                        1	& 0		& 0 \\
+                        0	& 0		& 0	\\
+                    \end{pmatrix}
+                    \m{R}_e^{i-1}
+                \right]
+                \m{R}_w^e
+                =
+                q_i'
+                \cdot
+                \m{R}_{i-1}^0
+                \begin{pmatrix}
+                    0	& -1	& 0 \\
+                    1	& 0		& 0 \\
+                    0	& 0		& 0	\\
+                \end{pmatrix}
+                \m{R}_0^{i-1}. \notag
+            \]
+        </p>
+        <p>
+            We can further simplify the above expression. Let \(\m{v}^0\) be an arbitrary vector expressed in \(0\). Then, \(\m{R}_0^{i-1} \m{v}^0 = \m{v}^{i-1}\) is the same vector \(\m{v}\), but expressed in \(i-1\), and we have \[
+                \begin{pmatrix}
+                    0	& -1	& 0 \\
+                    1	& 0		& 0 \\
+                    0	& 0		& 0	\\
+                \end{pmatrix}
+                \left[ \m{R}_0^{i-1} \m{v}^0 \right]
+                =
+                \begin{pmatrix}
+                    0	& -1	& 0 \\
+                    1	& 0		& 0 \\
+                    0	& 0		& 0	\\
+                \end{pmatrix}
+                \m{v}^{i-1}
+                =
+                \begin{pmatrix}
+                    0 \\ 0 \\ 1
+                \end{pmatrix}
+                \times
+                \m{v}^{i-1}, \notag
+            \] which is a cross product in \(i-1\); the cross product of the local \(z\) axis of \(i-1\) with \(\m{v}^{i-1}\). Pre-multiplying this expression with \(\m{R}_{i-1}^0\) gives the result of the above cross product in \(0\).
+        </p>
+        <p>
+            Again, it must be geometrically intuitive that the operation is equivalent to expressing both involved vectors to \(0\) and then taking their cross product, which necessarily gives the result as expressed in \(0\).
+        </p>
+        <p>
+            \(\m{v}^0\) is already expressed in \(0\), and \(\m{z}_{i-1}^0 = \begin{pmatrix}z_x & z_y & z_z\end{pmatrix}^\top = \m{R}_{i-1}^0 \m{z}_{i-1}^{i-1}\), where \(\m{z}_{i-1}^{i-1} = \begin{pmatrix}0 & 0 & 1\end{pmatrix}^\top\), gives the local \(z\) axis of \(i-1\) in \(0\). Hence, we must have \[
+                \begin{align*}
+                    \m{R}_{i-1}^0
+                    \left[
+                        \begin{pmatrix}
+                            0 \\ 0 \\ 1
+                        \end{pmatrix}
+                        \times
+                        \m{v}^{i-1}
+                    \right]
+                    &=
+                    \m{z}_{i-1}^0 \times \m{v}^0
+                    \\
+                    \m{R}_{i-1}^0
+                    \left[
+                        \begin{pmatrix}
+                            0	& -1	& 0 \\
+                            1	& 0		& 0 \\
+                            0	& 0		& 0	\\
+                        \end{pmatrix}
+                        \left[ \m{R}_0^{i-1} \m{v}^0 \right]
+                    \right]
+                    &=
+                    \begin{pmatrix}
+                        0		& -z_z		& z_y \\
+                        z_z		& 0			& -z_x \\
+                        -z_y	& z_x		& 0	\\
+                    \end{pmatrix}
+                    \m{v}^0 \\
+                    \left[
+                        \m{R}_{i-1}^0
+                        \begin{pmatrix}
+                            0	& -1	& 0 \\
+                            1	& 0		& 0 \\
+                            0	& 0		& 0	\\
+                        \end{pmatrix}
+                        \m{R}_0^{i-1}
+                    \right]
+                    \m{v}^0
+                    &=
+                    \begin{pmatrix}
+                        0		& -z_z		& z_y \\
+                        z_z		& 0			& -z_x \\
+                        -z_y	& z_x		& 0	\\
+                    \end{pmatrix}
+                    \m{v}^0,
+                \end{align*}
+            \] which gives the equality \[
+                \m{R}_{i-1}^0
+                \begin{pmatrix}
+                    0	& -1	& 0 \\
+                    1	& 0		& 0 \\
+                    0	& 0		& 0	\\
+                \end{pmatrix}
+                \m{R}_0^{i-1}
+                =
+                \begin{pmatrix}
+                    0		& -z_z		& z_y \\
+                    z_z		& 0			& -z_x \\
+                    -z_y	& z_x		& 0	\\
+                \end{pmatrix}, \notag
+            \] where the last matrix is the skew symmetric matrix representation of \(\m{z}_{i-1}^0 = \begin{pmatrix}z_x & z_y & z_z\end{pmatrix}^\top\), the local \(z\) axis of \(i-1\) in \(0\).
+            
+            Hence, when joint \(i\) is revolute, the contribution to the \(i^\text{th}\) term of the above sum is \[
+                q_i'
+                \cdot
+                \begin{pmatrix}
+                    0		& -z_z		& z_y \\
+                    z_z		& 0			& -z_x \\
+                    -z_y	& z_x		& 0	\\
+                \end{pmatrix}. \notag
+            \]
+        </p>
+    </div>
+    <div class="right-panel">
+    </div>
+</div>
+
+<div class="article-para">
+    <div class="left-panel">
+    </div>
+    <div class="main-panel">
+        <p>
+            Now, define a "twist" vector \(\m{v}\) by \[
+                \m{v}
+                =
+                \begin{pmatrix} x' & y' & z' & \omega_x & \omega_y & \omega_z \end{pmatrix}^\top,
+                \notag
+            \] where the first three components are the components of the EE's translational velocity along the respective axes, and the next three are the components of its angular velocity along the same axes.
+        </p>
+        <p>
+            We first note that the components of the EE's translational velocity are given by \[
+                \begin{pmatrix}
+                    x' \\ y' \\ z'
+                \end{pmatrix}
+                =
+                {\m{t}^w}'
+                =
+                \sum_{i=1}^{n-1} q_i' \cdot \dfrac{\partial\m{t}_e^w}{\partial q_i}
+                =
+                \begin{pmatrix}
+                    \dfrac{\partial\m{t}_e^w}{\partial q_1}
+                    &
+                    \dfrac{\partial\m{t}_e^w}{\partial q_2}
+                    & \dots &
+                    \dfrac{\partial\m{t}_e^w}{\partial q_{n-1}}
+                \end{pmatrix}
+                \begin{pmatrix}
+                    q_1' \\ q_2' \\ \vdots \\ q_{n-1}'
+                \end{pmatrix}, \notag
+            \] where \[
+                \dfrac{\partial\m{t}_e^w}{\partial q_i}
+                =
+                \begin{cases}
+                    \m{z}_{i-1}^0
+                    \times
+                    \left(
+                        \m{t}_e^0 - \m{t}_{i-1}^0
+                    \right),								& \text{if joint } i \text{ is revolute}, \\
+                    \m{z}_{i-1}^0,							& \text{if joint } i \text{ is prismatic}.
+                \end{cases} \notag
+            \]
+        </p>
+        <p>
+            Then, we note that the components of its angular velocity are given by the entries at positions \((3,2)\), \((1,3)\) and \((2,1)\) of the skew symmetric matrix \[
+                {\m{R}_e^w}'\m{R}_w^e 
+                =
+                \sum_{i=1}^{n-1}
+                q_i' \cdot 
+                \left[
+                    \dfrac{\partial\m{R}_e^w}{\partial q_i} \m{R}_w^e
+                \right]. \notag
+            \]
+        </p>
+        <p>
+            Denoting the \(x\), \(y\) and \(z\) components of the angular velocity by \(\omega_x\), \(\omega_y\), and \(\omega_z\) respectively, we can write \[
+                \begin{pmatrix}
+                    \omega_x \\ \omega_y \\ \omega_z
+                \end{pmatrix}
+                =
+                \begin{pmatrix}
+                    \dfrac{\partial \omega_x}{\partial q_1}
+                    &
+                    \dfrac{\partial \omega_x}{\partial q_2}
+                    &
+                    \dots
+                    &
+                    \dfrac{\partial \omega_x}{\partial q_{n-1}} \\
+                    \dfrac{\partial \omega_y}{\partial q_1}
+                    &
+                    \dfrac{\partial \omega_y}{\partial q_2}
+                    &
+                    \dots
+                    &
+                    \dfrac{\partial \omega_y}{\partial q_{n-1}} \\
+                    \dfrac{\partial \omega_z}{\partial q_1}
+                    &
+                    \dfrac{\partial \omega_z}{\partial q_2}
+                    &
+                    \dots
+                    &
+                    \dfrac{\partial \omega_z}{\partial q_{n-1}} \\
+                \end{pmatrix}
+                \begin{pmatrix}
+                    q_1' \\ q_2' \\ \vdots \\ q_{n-1}'
+                \end{pmatrix}, \notag
+            \] where \[
+                \begin{pmatrix}
+                    \dfrac{\partial \omega_x}{\partial q_i}
+                    &
+                    \dfrac{\partial \omega_y}{\partial q_i}
+                    &
+                    \dfrac{\partial \omega_z}{\partial q_i}
+                \end{pmatrix}^\top
+                =
+                \begin{cases}
+                    \m{z}_{i-1}^0,					& \text{if joint } i \text{ is revolute}, \\
+                    \m{0}^\top,						& \text{if joint } i \text{ is prismatic}.
+                \end{cases} \notag
+            \]
+        </p>
+        <p>
+            We can simplify notation further by letting \[
+                \dfrac{\partial\m{\omega}_e^w}{\partial q_i}
+		        =
+                \begin{pmatrix}
+                    \dfrac{\partial \omega_x}{\partial q_i}
+                    &
+                    \dfrac{\partial \omega_y}{\partial q_i}
+                    &
+                    \dfrac{\partial \omega_z}{\partial q_i}
+                \end{pmatrix}^\top, \notag
+            \] so we can now write \[
+                \begin{pmatrix}
+                    \omega_x \\ \omega_y \\ \omega_z
+                \end{pmatrix}
+                =
+                \begin{pmatrix}
+                    \dfrac{\partial\m{\omega}_e^w}{\partial q_1}
+                    &
+                    \dfrac{\partial\m{\omega}_e^w}{\partial q_2}
+                    &
+                    \dots
+                    &
+                    \dfrac{\partial\m{\omega}_e^w}{\partial q_{n-1}}
+                \end{pmatrix}
+                \begin{pmatrix}
+                    q_1' \\ q_2' \\ \vdots \\ q_{n-1}'
+                \end{pmatrix}, \notag
+            \] with \[
+                \dfrac{\partial\m{\omega}_e^w}{\partial q_i}
+                =
+                \begin{cases}
+                    \m{z}_{i-1}^0,	& \text{if joint } i \text{ is revolute} \\
+                    \m{0}^\top,		& \text{if joint } i \text{ is prismatic}.
+                \end{cases} \notag
+            \]
+        </p>
+    </div>
+    <div class="right-panel">
+    </div>
+</div>
+
+<h2>The Jacobian</h2>
+
+<div class="article-para">
+    <div class="left-panel">
+    </div>
+    <div class="main-panel">
+        <p>
+            We can now combine together the translational and angular velocity components and write \[
+                \m{v}
+                =
+                \begin{pmatrix}
+                    x' \\ y' \\ z' \\ \omega_x \\ \omega_y \\ \omega_z
+                \end{pmatrix}
+                =
+                \begin{pmatrix}
+                    \dfrac{\partial\m{t}_e^w}{\partial q_1}
+                    &
+                    \dfrac{\partial\m{t}_e^w}{\partial q_2}
+                    & \dots &
+                    \dfrac{\partial\m{t}_e^w}{\partial q_{n-1}} \\
+                    \dfrac{\partial\m{\omega}_e^w}{\partial q_1}
+                    &
+                    \dfrac{\partial\m{\omega}_e^w}{\partial q_2}
+                    & \dots &
+                    \dfrac{\partial\m{\omega}_e^w}{\partial q_{n-1}} \\
+                \end{pmatrix}
+                \begin{pmatrix}
+                    q_1' \\ q_2' \\ \vdots \\ q_{n-1}'
+                \end{pmatrix}. \notag
+            \]
+        </p>
+        <p>
+            Once again, we introduce a series of new symbols that are commonly used to further simplify the notation.
+        </p>
+        <p>
+            We let \[
+                \m{J}_v
+                =
+                \begin{pmatrix}
+                    \dfrac{\partial\m{t}_e^w}{\partial q_1}
+                    &
+                    \dfrac{\partial\m{t}_e^w}{\partial q_2}
+                    &
+                    \dots
+                    &
+                    \dfrac{\partial\m{t}_e^w}{\partial q_{n-1}}
+                \end{pmatrix}^\top
+                \, \text{and} \,
+                \m{J}_\omega =
+                \begin{pmatrix}
+                    \dfrac{\partial\m{\omega}_e^w}{\partial q_1}
+                    &
+                    \dfrac{\partial\m{\omega}_e^w}{\partial q_2}
+                    &
+                    \dots
+                    &
+                    \dfrac{\partial\m{\omega}_e^w}{\partial q_{n-1}}
+                \end{pmatrix}^\top, \notag
+            \] so that \[
+                \m{J} =
+                \begin{pmatrix}
+                    \m{J}_v \\ \m{J}_\omega	
+                \end{pmatrix}, \notag
+            \] and call these respectively the translational velocity Jacobian, angular velocity Jacobian, and the Jacobian matrix.
+        </p>
+        <p>
+            Finally, with the notation \[
+                \m{q}' = 
+                \begin{pmatrix}
+                    q_1' & q_2' & \dots & q_{n-1}'
+                \end{pmatrix}^\top, \notag
+            \] we can now write \[
+                \m{v} = \m{J} \m{q}'. \notag
+            \]
+        </p>
+        <p>
+            We have now expressed the total velocity of the EE with respect to the world frame in terms of the joint velocities. We conclude by making the statement that in cases where \(\m{J}\) is invertible, the joint velocities required to achieve a desired EE velocity \(\m{v}\) may be found as \[
+                \m{q}' = \m{J}^{-1}\m{v}. \notag
+            \]
+        </p>
+    </div>
+    <div class="right-panel">
+    </div>
+</div>

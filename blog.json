@@ -43,5 +43,19 @@
         "img": "https://64.media.tumblr.com/7cb8cb9719450c4a3e544dc72066186c/tumblr_oh7qvecimq1qdim8eo1_540.gif",
         "idx": 2,
         "link": "vector"
+    },
+    {
+        "title": "Deriving the Jacobian of an End-Effector",
+        "date": "January 2026",
+        "author": "Pulasthi Udugamasooriya",
+        "author_img": "images/me3.jpeg",
+        "publish_date_time": "Dec 3, 2027, 5:37 pm",
+        "type": "Article",
+        "techs": [],
+        "tags": ["robotics", "linear-algebra"],
+        "desc": "A way to visualize time-dependent vector fields, and the approximate trajectory of a particle moving in the field, using the HTML5 Canvas element. The user can enter any function describing a 2D time-dependent vector field and a visualization is generated.",
+        "img": "https://www.rapiddirect.com/wp-content/uploads/2026/11/what-is-an-end-effector-hero.webp",
+        "idx": 3,
+        "link": "jacobian"
     }
 ]
