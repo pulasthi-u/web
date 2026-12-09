@@ -11,7 +11,11 @@ const articles = await response.json();
 const article = articles[articleIndex];
 
 const mainImg = document.querySelector("#main-img");
-mainImg.src = "../" + article.img;
+if (!article.img.toLowerCase().startsWith("https://")) {
+    mainImg.src = "../" + article.img;
+} else {
+    mainImg.src = article.img;
+}
 
 const mainHeading = document.querySelector("#article-header h1");
 mainHeading.innerText = article.title;
